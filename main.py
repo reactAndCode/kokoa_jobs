@@ -1,9 +1,11 @@
 import json
+import os
 from flask import Flask, render_template, request
 
 app = Flask(__name__)
 
-with open("jobs.json", encoding="utf-8") as f:
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+with open(os.path.join(BASE_DIR, "jobs.json"), encoding="utf-8") as f:
     JOBS = json.load(f)
 
 
