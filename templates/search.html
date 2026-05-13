@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>검색 결과 — {{ keyword }}</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f4f8;
+      min-height: 100vh;
+    }
+
+    header {
+      background: white;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    header a {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #1a202c;
+      text-decoration: none;
+    }
+
+    .search-bar {
+      display: flex;
+      gap: 0.5rem;
+      flex: 1;
+      max-width: 500px;
+    }
+
+    .search-bar input {
+      flex: 1;
+      padding: 0.6rem 1rem;
+      font-size: 0.95rem;
+      border: 2px solid #cbd5e0;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .search-bar input:focus { border-color: #4a90d9; }
+
+    .search-bar button {
+      padding: 0.6rem 1.2rem;
+      background: #4a90d9;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .search-bar button:hover { background: #357abd; }
+
+    main {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .result-meta {
+      font-size: 0.95rem;
+      color: #718096;
+      margin-bottom: 1.2rem;
+    }
+
+    .result-meta strong { color: #2d3748; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+
+    thead {
+      background: #4a90d9;
+      color: white;
+    }
+
+    thead th {
+      padding: 0.9rem 1.2rem;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid #edf2f7;
+      transition: background 0.15s;
+    }
+
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: #f7faff; }
+
+    td {
+      padding: 0.85rem 1.2rem;
+      font-size: 0.92rem;
+      color: #2d3748;
+      vertical-align: top;
+    }
+
+    td.description {
+      color: #718096;
+      max-width: 380px;
+      line-height: 1.5;
+    }
+
+    td a {
+      color: #4a90d9;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    td a:hover { text-decoration: underline; }
+
+    .no-result {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: #a0aec0;
+      font-size: 1.1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="/">🔍 채용검색</a>
+    <form action="/search" method="get" style="display:contents;">
+      <div class="search-bar">
+        <input type="text" name="q" value="{{ keyword }}" placeholder="키워드 검색...">
+        <button type="submit">검색</button>
+      </div>
+    </form>
+  </header>
+
+  <main>
+    {% if keyword %}
+      <p class="result-meta">
+        <strong>{{ keyword }}</strong> 검색 결과 —
+        총 <strong>{{ results | length }}</strong>건
+      </p>
+    {% endif %}
+
+    {% if results %}
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>포지션</th>
+            <th>회사명</th>
+            <th>상세정보</th>
+            <th>링크</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for job in results %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td><strong>{{ job.title }}</strong></td>
+            <td>{{ job.company_name }}</td>
+            <td class="description">{{ job.description }}</td>
+            <td><a href="{{ job.link }}" target="_blank">지원하기 →</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+    {% elif keyword %}
+      <div class="no-result">
+        😥 "<strong>{{ keyword }}</strong>"에 해당하는 채용공고가 없습니다.
+      </div>
+    {% endif %}
+  </main>
+
+</body>
+</html>

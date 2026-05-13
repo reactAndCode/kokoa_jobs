@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>개발자 채용 검색</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f4f8;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+      color: #1a202c;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero p {
+      color: #718096;
+      font-size: 1.05rem;
+      margin-bottom: 2rem;
+    }
+
+    .search-box {
+      display: flex;
+      gap: 0.5rem;
+      max-width: 560px;
+      width: 100%;
+    }
+
+    .search-box input {
+      flex: 1;
+      padding: 0.85rem 1.2rem;
+      font-size: 1rem;
+      border: 2px solid #cbd5e0;
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: #4a90d9;
+    }
+
+    .search-box button {
+      padding: 0.85rem 1.6rem;
+      background: #4a90d9;
+      color: white;
+      font-size: 1rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .search-box button:hover {
+      background: #357abd;
+    }
+
+    .tags {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+
+    .tags a {
+      background: white;
+      color: #4a90d9;
+      border: 1px solid #4a90d9;
+      border-radius: 20px;
+      padding: 0.35rem 1rem;
+      font-size: 0.88rem;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .tags a:hover {
+      background: #4a90d9;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <h1>🔍 개발자 채용 검색</h1>
+    <p>원하는 기술 스택으로 채용공고를 검색하세요</p>
+
+    <form action="/search" method="get">
+      <div class="search-box">
+        <input type="text" name="q" placeholder="Python, JavaScript, Java ..." autofocus>
+        <button type="submit">검색</button>
+      </div>
+    </form>
+
+    <div class="tags">
+      <a href="/search?q=Python">Python</a>
+      <a href="/search?q=JavaScript">JavaScript</a>
+      <a href="/search?q=Java">Java</a>
+      <a href="/search?q=React">React</a>
+      <a href="/search?q=TypeScript">TypeScript</a>
+      <a href="/search?q=Go">Go</a>
+      <a href="/search?q=Rust">Rust</a>
+      <a href="/search?q=Flutter">Flutter</a>
+      <a href="/search?q=Kotlin">Kotlin</a>
+      <a href="/search?q=Swift">Swift</a>
+    </div>
+  </div>
+</body>
+</html>
